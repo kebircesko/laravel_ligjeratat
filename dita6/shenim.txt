@@ -1,0 +1,20 @@
+composer create-project laravel/laravel dita6
+Kjo krijon:
+
+Krijo db ne phpmyadmin prizren2026
+Model (me komuniku me tabelën në databazë.)
+Migration (db)
+Controller
+php artisan make:model Student -mcr
+m for model and c for controller r-migration
+
+vendose kodin ne 2026_05_28_234929_create_students_table.php(ne notepad.pw/shkolladigjitaleprizren kodi eshte)
+$table->id();
+$table->string('name');
+$table->string('email');
+$table->text('message');
+$table->timestamps();
+
+php artisan migrate
+pasi te perfundon kodi ne migrate per me i dergu te dhenat ne databaz
+

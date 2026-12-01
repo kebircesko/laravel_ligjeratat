@@ -1,0 +1,43 @@
+Në Laravel ka disa cache që ndonjëherë “ngatërrohen” dhe faqja welcome ose route/view nuk rifreskohet si duhet. Këto janë komandat kryesore për me i pastru:
+
+php artisan cache:clear
+
+— pastron cache të aplikacionit.
+
+php artisan config:clear
+
+— pastron config cache.
+
+php artisan route:clear
+
+— pastron route cache.
+
+php artisan view:clear
+
+— pastron cached views (welcome.blade.php etj).
+
+Komanda ma e mirë që i bën shumicën përnjëherë:
+
+php artisan optimize:clear
+
+Kjo zakonisht e rregullon problemin direkt.
+
+Pastaj restartoje serverin:
+
+php artisan serve
+
+Nëse prapë prishet welcome, kontrollo edhe:
+
+a e ke fshirë pa dashje route /
+
+a ekziston file:
+
+resources/views/welcome.blade.php
+a ke error në .env
+a ke ndonjë syntax error në routes/web.php
+
+Shembull normal për welcome:
+
+Route::get('/', function () {
+    return view('welcome');
+});

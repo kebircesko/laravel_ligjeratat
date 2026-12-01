@@ -1,0 +1,19 @@
+*{box-sizing:border-box}body{margin:0;background:#f3f5fa;color:#17233c;font:18px/1.6 system-ui,sans-serif}header,main,footer{max-width:960px;margin:auto;padding:24px}header,nav{display:flex;gap:20px;flex-wrap:wrap;align-items:center}header{justify-content:space-between}a{color:#2849ad}article,form.card{background:white;padding:24px;border-radius:14px;margin:20px 0;border:1px solid #dce2ed}label{display:block;margin-top:12px}input:not([type=checkbox]),textarea,select{display:block;width:100%;padding:12px;font:inherit;border:1px solid #8591aa;border-radius:8px}button,.button{display:inline-block;background:#2849ad;color:white;border:0;padding:10px 18px;border-radius:8px;font:inherit;cursor:pointer;margin:8px 0}.error{color:#a01828}small,footer{color:#526079}h1{line-height:1.2}textarea{min-height:120px}nav form{margin:0}
+
+
+/* Ngjyra e prapavijës */
+body {
+    background-color: #eaf2ff;
+}
+
+/* Ngjyra dhe madhësia e titujve */
+h1.titulli-klases {
+    color: #2563eb;
+    font-size: 36px;
+}
+.klasa-footer {
+    background-color: #2563eb;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}

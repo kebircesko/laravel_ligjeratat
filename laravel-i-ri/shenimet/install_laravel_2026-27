@@ -1,0 +1,41 @@
+1. Instalo PHP 8.3+, Composer 2 dhe VS Code.
+2. Hape folderin kryesor të projektit në VS Code dhe zgjidh Terminal → New Terminal.
+3. Kontrollo instalimet:
+   php -v
+   composer --version
+4. Hyr te dita 1 dhe përgatite projektin:
+   cd laravel-i-ri/dita1
+   composer run setup
+5. Nise aplikacionin:
+   php artisan serve
+6. Hape në shfletues: http://127.0.0.1:8000
+Kur e hap përsëri këtë ditë, brenda folderit dita1 mjafton vetëm php artisan serve.
+
+7.Nëse don me kriju një projekt krejt të ri Laravel, komanda është:
+composer create-project laravel/laravel emriProjektit
+
+
+
+
+| Dita | Çka kanë me mësu | Çka kanë me ndërtu |
+|---|---|---|
+| **1** | Çka është Laravel, si punon kërkesa HTTP, struktura e projektit dhe komandat Artisan. | Faqen e parë dhe faqen “Rreth nesh”. |
+| **2** | Routes, parametrat në URL, shfaqjen e të dhënave me Blade dhe përdorimin e një layout-i të përbashkët. | Listën e ideve dhe një përshëndetje personale. |
+| **3** | Konceptin MVC dhe ndarjen e përgjegjësive ndërmjet routes, controller dhe view. | Organizimin e logjikës në `IdeaController`. |
+| **4** | Format, dërgimin me POST, mbrojtjen CSRF, validimin dhe session. | Formën për shtimin e ideve dhe mesazhet e gabimeve. |
+| **5** | SQLite, migrations, modelet Eloquent dhe seeders. | Ruajtjen dhe leximin e ideve nga databaza. |
+| **6** | CRUD: krijimin, leximin, ndryshimin dhe fshirjen; route model binding. | Menaxhimin e plotë të ideve. |
+| **7** | Lidhjet ndërmjet tabelave, kërkimin, faqëzimin dhe eager loading. | Kategoritë e ideve, kërkimin sipas titullit dhe ndarjen në faqe. |
+| **8** | Regjistrimin, kyçjen, daljen, middleware dhe dallimin ndërmjet autentikimit e autorizimit. | Llogaritë e përdoruesve; secili ndryshon vetëm idetë e veta. |
+| **9** | JSON API, API Resources dhe testet automatike. | Një API publike për leximin e ideve dhe teste për funksionet kryesore. |
+
+| Dita | Komanda për të hyrë në folder | Çka përgatitet |
+|---|---|---|
+| **2** | `cd ../dita2` | Routes, Blade dhe lista e ideve. |
+| **3** | `cd ../dita3` | Projekti me controller dhe organizimin MVC. |
+| **4** | `cd ../dita4` | Format, validimi dhe session. |
+| **5** | `cd ../dita5` | Tabela e ideve dhe të dhënat fillestare. |
+| **6** | `cd ../dita6` | Projekti me shtim, lexim, ndryshim dhe fshirje. |
+| **7** | `cd ../dita7` | Tabelat e kategorive dhe ideve, kërkimi dhe faqëzimi. |
+| **8** | `cd ../dita8` | Përdoruesit, kyçja dhe pronësia e ideve. |
+| **9** | `cd ../dita9` | Projekti përfundimtar me API dhe teste. |

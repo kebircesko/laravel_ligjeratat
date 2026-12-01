@@ -1,0 +1,5 @@
+Migration → krijon/ndryshon tabelat në databazë.
+Model → komunikon me databazën dhe të dhënat.
+Controller → përmban logjikën: merr, ruan, ndryshon ose fshin të dhëna.
+Route → përcakton URL-në dhe ku duhet të dërgohet kërkesa.
+Blade → është pamja (HTML) që e sheh përdoruesi.

@@ -144,6 +144,15 @@
             margin-bottom: 20px;
             border-left: 5px solid #28a745;
         }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 5px solid #dc3545;
+        }
     </style>
 </head>
 <body>
@@ -159,22 +168,31 @@
                 </div>
             @endif
             
+            {{-- Gabimet e validimit --}}
+            @if($errors->any())
+                <div class="error-message">
+                    @foreach($errors->all() as $error)
+                        <div>{{ $error }}</div>
+                    @endforeach
+                </div>
+            @endif
+
             <form action="/store" method="POST">
                 {{-- @csrf është një directive e Laravel Blade që përdoret për siguri në forma (forms). --}}
                 @csrf
                 <div class="form-group">
                     <label for="name">Emri dhe Mbiemri</label>
-                    <input type="text" id="name" name="name" required placeholder="Shkruaj emrin...">
+                    <input type="text" id="name" name="name" value="{{ old('name') }}" required placeholder="Shkruaj emrin...">
                 </div>
                 
                 <div class="form-group">
                     <label for="email">Email</label>
-                    <input type="email" id="email" name="email" required placeholder="Shkruaj email-in...">
+                    <input type="email" id="email" name="email" value="{{ old('email') }}" required placeholder="Shkruaj email-in...">
                 </div>
                 
                 <div class="form-group">
                     <label for="message">Mesazhi</label>
-                    <textarea id="message" name="message" required placeholder="Shkruaj mesazhin..."></textarea>
+                    <textarea id="message" name="message" required placeholder="Shkruaj mesazhin...">{{ old('message') }}</textarea>
                 </div>
                 
                 <button type="submit">Shto Student</button>

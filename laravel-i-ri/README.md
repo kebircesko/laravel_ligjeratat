@@ -15,7 +15,7 @@ Secila ditë ka databazën e vet; të dhënat e ditës paraprake nuk transferohe
 | Dita | Tema | Rezultati i dukshëm |
 | --- | --- | --- |
 | [1](dita1/README.md) | PHP i nevojshëm, HTTP, Laravel, Artisan | Faqja e parë |
-| [2](dita2/README.md) | Routes, parametra, Blade, layout | Listë idesh dhe përshëndetje personale |
+| [2](dita2/README.md) | Kalimi i të dhënave me Blade props | Lista e pikëve të nxënësve |
 | [3](dita3/README.md) | MVC dhe controllers | Logjika ndahet nga routes |
 | [4](dita4/README.md) | Forma, POST, CSRF, validimi, session | Shtim idesh pa databazë |
 | [5](dita5/README.md) | SQLite, migrations, Eloquent, seeders | Idetë ruhen në databazë |

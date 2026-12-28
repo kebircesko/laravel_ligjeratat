@@ -2,17 +2,14 @@
 
 namespace Tests\Feature;
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class HomeTest extends TestCase
 {
-    use RefreshDatabase;
-
-    public function test_home_and_about_are_available(): void
+    public function test_home_shows_student_cards(): void
     {
-        $this->seed();
-        $this->get('/')->assertOk()->assertSee('Idetë e klasës');
-        $this->get('/rreth-nesh')->assertOk();
+        $this->get('/')
+            ->assertOk()
+            ->assertSeeTextInOrder(['Pikët e nxënësve', 'Arta', '95', 'Luan', '78', 'Era', '87']);
     }
 }

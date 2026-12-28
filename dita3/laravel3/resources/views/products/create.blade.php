@@ -4,66 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shto Produkt të Ri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 600px;
-            margin: 50px auto;
-            padding: 20px;
-        }
-        h1 {
-            color: #333;
-        }
-        form {
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        .form-group {
-            margin-bottom: 20px;
-        }
-        label {
-            display: block;
-            margin-bottom: 5px;
-            color: #555;
-            font-weight: bold;
-        }
-        input[type="text"],
-        input[type="number"] {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 16px;
-            box-sizing: border-box;
-        }
-        button {
-            background: #27ae60;
-            color: white;
-            padding: 12px 30px;
-            border: none;
-            border-radius: 4px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-        button:hover {
-            background: #229954;
-        }
-        .btn-back {
-            display: inline-block;
-            margin-bottom: 20px;
-            color: #3498db;
-            text-decoration: none;
-        }
-        .btn-back:hover {
-            text-decoration: underline;
-        }
-    </style>
+    <link rel="stylesheet" href="{{ asset('products.css') }}">
 </head>
 <body>
     <a href="{{ route('products.index') }}" class="btn-back">← Kthehu te lista</a>
-    
+
     <h1>Shto Produkt të Ri</h1>
 
     <form action="{{ route('products.store') }}" method="POST">
@@ -72,21 +17,30 @@
        Krijohet nje token ku ne baz te saj behet verifikimi i formës --}}
         <div class="form-group">
             <label for="emri">Emri i Produktit:</label>
-            <input type="text" id="emri" name="emri" required>
+            <input type="text" id="emri" name="emri" value="{{ old('emri') }}" maxlength="255" required>
+            @error('emri')
+                <p class="error">Shkruaj emrin e produktit.</p>
+            @enderror
         </div>
 
         <div class="form-group">
             <label for="cmimi">Çmimi (€):</label>
             {{-- lejon numra me decimal përdoret për çmime dhe vlera monetare --}}
-            <input type="number" id="cmimi" name="cmimi" step="0.01" required>
+            <input type="number" id="cmimi" name="cmimi" value="{{ old('cmimi') }}" min="0" step="0.01" required>
+            @error('cmimi')
+                <p class="error">Shkruaj një çmim prej 0 € ose më shumë.</p>
+            @enderror
         </div>
 
         <div class="form-group">
-            <label for="foto">URL e Fotos:</label>
-            <input type="text" id="foto" name="foto" placeholder="https://example.com/image.jpg">
+            <label for="foto">Linku i fotos (opsional)</label>
+            <input type="url" id="foto" name="foto" value="{{ old('foto') }}" placeholder="https://example.com/foto.jpg">
+            @error('foto')
+                <p class="error">Shkruaj një link që fillon me http:// ose https://.</p>
+            @enderror
         </div>
 
-        <button type="submit">Shto Produktin</button>
+        <button type="submit" class="button">Shto produktin</button>
     </form>
 </body>
 </html>

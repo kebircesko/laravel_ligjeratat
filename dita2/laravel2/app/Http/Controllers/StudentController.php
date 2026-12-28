@@ -12,12 +12,7 @@
     Per te krijuar nje controller te ri, mund te perdorim komandën:
     php artisan make:controller StudentController
 */
-?>
-<?php
-
 namespace App\Http\Controllers;
-
-use Illuminate\Http\Request;
 
 class StudentController extends Controller
 {
@@ -44,7 +39,7 @@ class StudentController extends Controller
         return view('students', compact('students'));
     }
 // compact('students') → e dërgon variablën në view
-    public function show($id) {
+    public function show(string $id) {
         return "Studenti me ID: " . $id;
     }
 

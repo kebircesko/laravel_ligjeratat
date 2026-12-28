@@ -166,6 +166,28 @@
             padding-bottom: 0.6rem;
         }
 
+        .genre-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .genre-tabs a {
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            background: #1c1c2e;
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .genre-tabs a.active,
+        .genre-tabs a:hover {
+            background: #f5c518;
+            color: #000;
+        }
+
         .cat-title {
             font-size: 1rem;
             color: #aaa;
@@ -265,13 +287,21 @@
 
     <h1>🎬 Movie Search</h1>
 
+    @if ($usingGhibli)
+        <p>Try a Studio Ghibli title, like Spirited Away.</p>
+    @endif
+
+    @if ($apiError)
+        <div class="error" role="alert">{{ $apiError }}</div>
+    @endif
+
     @if ($errors->any())
         <div class="error">⚠️ {{ $errors->first() }}</div>
     @endif
 
     <form action="/movies/search" method="GET">
         {{-- Cursor vendoset automatikisht në input. --}}
-        <input type="text" name="movie" placeholder="Enter a movie title..." autofocus>
+        <input type="text" name="movie" value="{{ $title }}" placeholder="Enter a movie title..." autofocus>
         <button type="submit">Search</button>
     </form>
 
@@ -289,14 +319,18 @@
                 <div class="movie-info">
                     <h2>{{ $data['Title'] }}</h2>
 
-                    <div>
-                        <span class="badge"> {{ $data['imdbRating'] }}</span>
-                    </div>
+                    @isset($data['imdbRating'])
+                        <div><span class="badge">{{ $data['imdbRating'] }}</span></div>
+                    @endisset
 
                     <div class="row"><strong>Year:</strong> {{ $data['Year'] }}</div>
-                    <div class="row"><strong>Genre:</strong> {{ $data['Genre'] }}</div>
+                    @isset($data['Genre'])
+                        <div class="row"><strong>Genre:</strong> {{ $data['Genre'] }}</div>
+                    @endisset
                     <div class="row"><strong>Director:</strong> {{ $data['Director'] }}</div>
-                    <div class="row"><strong>Actors:</strong> {{ $data['Actors'] }}</div>
+                    @isset($data['Actors'])
+                        <div class="row"><strong>Actors:</strong> {{ $data['Actors'] }}</div>
+                    @endisset
                     <div class="row"><strong>Plot:</strong> {{ $data['Plot'] }}</div>
                 </div>
             </div>
@@ -308,6 +342,14 @@
     @if(!empty($categories))
         <div class="category-section">
             <h2>🎭 Browse by Category</h2>
+
+            {{-- Filtri sipas zhanrit --}}
+            <div class="genre-tabs">
+                <a href="/movies" class="{{ $genre ? '' : 'active' }}">All</a>
+                @foreach($genres as $g)
+                    <a href="/movies?genre={{ urlencode($g) }}" class="{{ $genre === $g ? 'active' : '' }}">{{ $g }}</a>
+                @endforeach
+            </div>
 
             @foreach($categories as $category => $movies)
                 <p class="cat-title">{{ $category }}</p>

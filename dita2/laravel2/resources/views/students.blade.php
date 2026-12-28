@@ -21,24 +21,20 @@
     <ul class="nav-links">
         <li><a href="/">Ballina</a></li>
         <li><a href="/students">Student</a></li>
+        <li><a href="/about">About</a></li>
         <li><a href="/contact">Contact</a></li>
     </ul>
 </nav>
 
 <h1>Lista e Studenteve</h1>
-
 <div class="container">
 @foreach($students as $key => $student)
-
 <div class="card">
-
     <img class="img" src="{{ $student['foto'] }}" alt="student">
-
     <div class="info">
         <p>#{{ $key + 1 }}</p>
         <span class="name">{{ $student['emri'] }}</span>
         <p>Mosha: {{ $student['mosha'] }} vjeç</p>
-
         @if($student['mosha'] >= 21)
             <p style="color:green;">Adult</p>
         @else

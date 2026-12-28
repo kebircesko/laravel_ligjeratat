@@ -1,88 +1,44 @@
-# Dita 2 — Routes, Blade dhe të dhënat në ekran
+# Dita 2 — Kalimi i të dhënave mes komponentëve Blade
 
-## Synimi
+Në këtë mësim ndërtojmë një faqe që paraqet emrin dhe pikët e secilit nxënës. **Props** janë vlerat që një komponent ia jep një komponenti tjetër.
 
-Të lidhësh URL me view, të përdorësh parametra dhe të shfaqësh një listë me Blade.
-Rezultati: dy ide në faqen kryesore dhe `/pershendetje/Arta` me përshëndetje personale.
+`routes/web.php` → `index.blade.php` → `student-list` → `student-card`
 
-## Para se të fillosh
+## 1. Route-i i jep listën faqes
 
-Rikujto [ditën 1](../dita1/README.md). Kodi në këtë folder është zgjidhja e përfunduar e ditës 2.
-Për ta hapur checkpoint-in: `composer run setup`, pastaj `php artisan serve`, brenda këtij folderi.
-
-## 1. Një route është një rregull i qartë
-
-Në `routes/web.php` kërko route e përshëndetjes:
-
-```php
-Route::get('/pershendetje/{name?}', function (string $name = 'nxënës') {
-    return view('greeting', compact('name'));
-})->name('greeting');
-```
-
-`{name?}` është parametër opsional. Pa emër përdoret “nxënës”. `compact('name')`
-është mënyrë e shkurtër për `['name' => $name]`.
-Provo `/pershendetje` dhe `/pershendetje/Arta`.
-Mos deklaro dy routes `GET` për të njëjtën adresë: njëra mund ta zëvendësojë tjetrën.
-
-## 2. Shfaqja e të dhënave
-
-Hape `resources/views/home.blade.php`:
+Kur hapim `/`, `Route::view()` e hap faqen `detyreklase/index.blade.php`. Lista është në `routes/web.php`. Çelësi `students` bëhet variabla `$students` në Blade dhe faqja ia kalon komponentit të listës:
 
 ```blade
-@forelse ($ideas as $idea)
-    <article>
-        <h2>{{ $idea['title'] }}</h2>
-        <p>{{ $idea['description'] }}</p>
-    </article>
-@empty
-    <p>Ende asnjë ide. Bëhu i pari!</p>
-@endforelse
+<x-detyreklase::student-list :students="$students" />
 ```
 
-`$ideas` vjen nga route. `@forelse` përsërit bllokun dhe trajton edhe listën boshe.
-`{{ }}` e escape-on tekstin: nëse dikush shkruan HTML, ai shfaqet si tekst.
-Mos përdor `{!! !!}` për përmbajtje të përdoruesit.
+Prefiksi `detyreklase::` e drejton Laravel-in te folderi `detyreklase`.
 
-## 3. Një layout për të gjitha faqet
+## 2. Lista ia jep emrin dhe pikët kartës
 
-`resources/views/layouts/app.blade.php` mban dokumentin HTML, navigimin dhe CSS.
-Faqet e tjera përdorin:
+Te `detyreklase/components/student-list.blade.php`, `@props(['students'])` pranon listën. `@forelse` krijon një kartë për secilin nxënës dhe `@empty` shfaq një mesazh kur lista është boshe.
 
 ```blade
-@extends('layouts.app')
-@section('content')
-    <h1>Përshëndetje, {{ $name }}!</h1>
-@endsection
+<x-detyreklase::student-card :name="$student['name']" :points="$student['points']" />
 ```
 
-`@yield('content')` në layout shënon vendin ku futet kjo pjesë.
-`route('about')` prodhon URL nga emri; kur ndryshon adresa, linku vazhdon të funksionojë.
-`asset('style.css')` ndërton adresën e CSS publike.
+Dy pikat para `name` dhe `points` i tregojnë Blade-it t’i lexojë vlerat si shprehje PHP.
 
-## 4. Eksperiment i drejtuar
+## 3. Karta i shfaq vlerat
 
-Në route kryesore shto një element në array të ideve. Rifresko: shfaqen tri karta.
-Pastaj përkohësisht dërgo `[]`: duhet të shfaqet mesazhi për listën boshe.
-Ktheji të dhënat. Kështu provojmë dy degë të kodit.
+Te `detyreklase/components/student-card.blade.php`, `@props` pranon vlerat dhe `{{ }}` i shfaq në faqe.
 
-GET përdoret për lexim. Nuk do të fshijmë ose ruajmë të dhëna përmes një linku GET.
+```blade
+@props(['name', 'points'])
 
-## Punë e pavarur
+<article>
+    <h2>{{ $name }}</h2>
+    <p>Pikët: {{ $points }}</p>
+</article>
+```
 
-1. Shto idenë “Oborri i gjelbër” në listë.
-2. Shto fushën `author` te secila ide dhe shfaqe në kartë.
-3. Shto linkun e përshëndetjes në navigim me `route('greeting', ['name' => 'Arta'])`.
+## Ekzekutimi
 
-**Sfidë:** Përdor `@if` për të shfaqur “Ide e veçantë” pranë një titulli të zgjedhur.
+Nga folderi `laravel-i-ri/dita2`, ekzekuto `php artisan serve` dhe hape [faqen kryesore](http://127.0.0.1:8000). Ndryshoji pikët e Artës në `routes/web.php` dhe rifresko faqen për ta parë vlerën e re në kartë.
 
-## Kontrolli i kuptimit
-
-- A punon përshëndetja me dhe pa emër?
-- A shfaqet mesazhi kur lista është boshe?
-- Ku ndryshohet navigimi për të gjitha faqet?
-
-Përgjigje: parametri opsional ka vlerë parazgjedhje; `@empty` trajton listën boshe;
-navigimi është në layout. Kujdes me `home` kundrejt `Home`: në Linux emrat dallojnë.
-
-[Kthehu te programi i plotë](../README.md) · [Dita 3](../dita3/README.md)
+[Programi i plotë](../README.md) · [Dita 3](../dita3/README.md)

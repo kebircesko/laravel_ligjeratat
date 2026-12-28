@@ -6,7 +6,7 @@ Model (me komuniku me tabelën në databazë.)
 Migration (db)
 Controller
 php artisan make:model Student -mcr
-m for model and c for controller r-migration
+make:model e krijon modelin; -m = migration, -c = controller, -r = resource (metodat gati ne controller)
 
 vendose kodin ne 2026_05_28_234929_create_students_table.php(ne notepad.pw/shkolladigjitaleprizren kodi eshte)
 $table->id();
@@ -18,3 +18,24 @@ $table->timestamps();
 php artisan migrate
 pasi te perfundon kodi ne migrate per me i dergu te dhenat ne databaz
 
+
+Projektin: composer create-project laravel/laravel dita6, pastaj cd dita6
+Databazën prizren2026 në phpMyAdmin (me Apache dhe MySQL të ndezur)
+Lidhjen në .env (zakonisht kështu në XAMPP):
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=prizren2026
+DB_USERNAME=root
+DB_PASSWORD=
+
+Modelin, migrimin dhe controller-in: 
+php artisan make:model Student -mcr
+Kolonat në migrim: name, email, message
+Tabelën: php artisan migrate
+$fillable te modeli Student
+index() (shfaq) dhe store() (ruan) te StudentController
+Dy rrugët në routes/web.php: GET / dhe POST /store
+Faqen resources/views/students/index.blade.php: formulari me @csrf dhe lista
+Testimin: php artisan serve, pastaj http://127.0.0.1:8000
